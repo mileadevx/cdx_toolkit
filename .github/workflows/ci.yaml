@@ -29,15 +29,15 @@ jobs:
         python-version: [
           '3.9', '3.10', '3.11', '3.12', '3.13', '3.14'
         ]
-        os: [ubuntu-latest]
+        os: [self-hosted]
         EXTRA: [false]  # used to force includes to get included
         # EXTRA runs should be either the oldest or the newest python.
         include:
           - python-version: '3.9'
-            os: ubuntu-22.04  # oldest version on github actions
+            os: self-hosted  # oldest version on github actions
             EXTRA: true
           - python-version: '3.14'
-            os: ubuntu-latest
+            os: self-hosted
             env:
               LOGLEVEL=DEBUG
             EXTRA: true
@@ -117,9 +117,9 @@ jobs:
       matrix:
         include:
           - python-version: '3.9'
-            os: ubuntu-22.04
+            os: self-hosted
           - python-version: '3.14'
-            os: ubuntu-latest
+            os: self-hosted
 
     steps:
       - name: checkout
