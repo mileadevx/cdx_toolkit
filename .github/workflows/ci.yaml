@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   unit-tests:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.os }}
     strategy:
       fail-fast: true
       max-parallel: 1
@@ -29,15 +29,15 @@ jobs:
         python-version: [
           '3.9', '3.10', '3.11', '3.12', '3.13', '3.14'
         ]
-        os: [self-hosted]
+        os: [ubuntu-latest]
         EXTRA: [false]  # used to force includes to get included
         # EXTRA runs should be either the oldest or the newest python.
         include:
           - python-version: '3.9'
-            os: self-hosted  # oldest version on github actions
+            os: ubuntu-22.04  # oldest version on github actions
             EXTRA: true
           - python-version: '3.14'
-            os: self-hosted
+            os: ubuntu-latest
             env:
               LOGLEVEL=DEBUG
             EXTRA: true
@@ -110,16 +110,16 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
 
   unit-tests-minimal:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.os }}
     strategy:
       fail-fast: true
       max-parallel: 1
       matrix:
         include:
           - python-version: '3.9'
-            os: self-hosted
+            os: ubuntu-22.04
           - python-version: '3.14'
-            os: self-hosted
+            os: ubuntu-latest
 
     steps:
       - name: checkout
